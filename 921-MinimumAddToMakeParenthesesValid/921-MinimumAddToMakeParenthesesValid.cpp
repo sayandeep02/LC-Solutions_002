@@ -1,0 +1,21 @@
+// Last updated: 12/25/2026, 2:49:00 PM
+class Solution {
+public:
+    int minAddToMakeValid(string s) {
+        int open = 0;
+        int ans = 0;
+
+        for (char c : s) {
+            if (c == '(') {
+                open++;
+            } else {
+                if (open > 0)
+                    open--;
+                else
+                    ans++;
+            }
+        }
+
+        return ans + open;
+    }
+};
