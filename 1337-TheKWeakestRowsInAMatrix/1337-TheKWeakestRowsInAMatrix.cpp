@@ -1,0 +1,33 @@
+// Last updated: 12/25/2026, 2:38:40 PM
+class Solution {
+public:
+    vector<int> kWeakestRows(vector<vector<int>>& mat, int k) {
+        
+            
+             int n = mat.size();
+        int m = mat[0].size();
+        vector<pair<int, int>> v;
+        
+        for(int i = 0; i < n; i++)
+        {
+            int count = 0;
+            for(int j = 0; j < m; j++)
+            {
+                if(mat[i][j] == 1)
+                    count++;
+            }
+            v.push_back({count, i});
+        }
+        
+        sort(v.begin(), v.end());
+        vector<int> ans;
+        
+        for(int i = 0; i < k; i++)
+            ans.push_back(v[i].second);
+        
+        return ans;
+            
+            
+            
+    }
+};
