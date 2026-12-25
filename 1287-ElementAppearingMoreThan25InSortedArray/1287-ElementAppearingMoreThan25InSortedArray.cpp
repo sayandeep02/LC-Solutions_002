@@ -1,0 +1,16 @@
+// Last updated: 12/25/2026, 2:43:39 PM
+class Solution {
+public:
+    int findSpecialInteger(vector<int>& arr) {
+        int n = arr.size();
+        int quarter = n / 4;
+
+        for (int i = 0; i < n - quarter; i++) {
+            if (arr[i] == arr[i + quarter]) {
+                return arr[i];
+            }
+        }
+
+        return -1;
+    }
+};
