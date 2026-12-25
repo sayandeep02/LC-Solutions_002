@@ -1,0 +1,13 @@
+// Last updated: 12/25/2026, 2:46:35 PM
+class Solution {
+    public:
+        int bitwiseComplement(int n) {
+
+                if(n==0) return 1;
+
+                        int bits = log2(n) + 1;
+                                int mask = (1<<bits) - 1;
+
+                                        return n ^ mask;
+                                            }
+                                            };
