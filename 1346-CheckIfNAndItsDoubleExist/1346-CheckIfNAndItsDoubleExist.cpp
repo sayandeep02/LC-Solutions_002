@@ -1,0 +1,13 @@
+// Last updated: 12/25/2026, 2:38:32 PM
+class Solution {
+public:
+    bool checkIfExist(vector<int>& arr) {
+        unordered_set<int> set;
+        for(int i=0;i<arr.size();i++){
+            if(set.count(2*arr[i])>0 || ((arr[i]%2==0) && set.count(arr[i]/2)>0))
+                return true;
+            set.insert(arr[i]);
+        }
+        return false;
+    }
+};
