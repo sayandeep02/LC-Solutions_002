@@ -1,0 +1,48 @@
+// Last updated: 12/25/2026, 2:05:40 PM
+class Solution {
+    public:
+     void rel(vector<vector<int>>& mat, int i){
+           int g=mat[i][0];
+                    int m=mat.size();
+                            int n=mat[0].size();
+                                        for(int o=1;o<n;o++){
+                                                         mat[i][o-1]=mat[i][o];
+                                                                     }
+                                                                                 mat[i][n-1]=g;
+
+                                                                                  }
+                                                                                   void rer(vector<vector<int>>& mat, int i){
+                                                                                        
+                                                                                                 int m=mat.size();
+                                                                                                         int n=mat[0].size();
+                                                                                                                   vector<vector<int>>a(m,vector<int>(n));
+                                                                                                                               for(int o=0;o<n-1;o++){
+                                                                                                                                                a[i][o]=mat[i][o];
+                                                                                                                                                            }
+                                                                                                                                                                        for(int j=0;j<n;j++){
+                                                                                                                                                                                        if(j==0) mat[i][j]=mat[i][n-1];
+                                                                                                                                                                                                        else
+                                                                                                                                                                                                                            mat[i][j]=a[i][j-1];
+                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                            
+
+                                                                                                                                                                                                                                             }
+                                                                                                                                                                                                                                                 bool areSimilar(vector<vector<int>>& mat, int k) {
+                                                                                                                                                                                                                                                         int m=mat.size();
+                                                                                                                                                                                                                                                                 int n=mat[0].size();
+                                                                                                                                                                                                                                                                          k=k%n;
+                                                                                                                                                                                                                                                                                  vector<vector<int>>ans(m,vector<int>(n));
+                                                                                                                                                                                                                                                                                          ans=mat;
+                                                                                                                                                                                                                                                                                                  while(k--){
+                                                                                                                                                                                                                                                                                                          for(int i=0;i<m;i++){
+                                                                                                                                                                                                                                                                                                                      if(i%2!=0){
+                                                                                                                                                                                                                                                                                                                                      rel(mat,i);
+                                                                                                                                                                                                                                                                                                                                                  }
+                                                                                                                                                                                                                                                                                                                                                              else
+                                                                                                                                                                                                                                                                                                                                                                          rer(mat,i);
+                                                                                                                                                                                                                                                                                                                                                                                  }
+                                                                                                                                                                                                                                                                                                                                                                                          }
+                                                                                                                                                                                                                                                                                                                                                                                                  if(mat==ans) return true;
+                                                                                                                                                                                                                                                                                                                                                                                                          else return false;
+                                                                                                                                                                                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                                                                                                                                                                                              };
